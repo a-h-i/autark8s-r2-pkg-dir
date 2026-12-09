@@ -1,0 +1,12 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "autark8s-r2-pkg-dir",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "r2_buckets": [{ "binding": "RPM", "bucket_name": "rpm" }],
+  "routes": [{ "pattern": "rpm.autark8s.org/*", "zone_name": "autark8s.org" }],
+}

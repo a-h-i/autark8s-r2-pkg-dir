@@ -1,0 +1,7 @@
+bun.lock
+mise.lock
+test/fixture/
+public/_pkg-dir/brand/
+.planning/
+.superpowers/
+.mise/

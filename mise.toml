@@ -1,0 +1,33 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# Pinned tool versions. Everyone, CI included, installs with `mise install --locked`.
+# To change a version: edit it here, run `mise lock`, and commit both files.
+
+[tools]
+# node runs wrangler and vitest.
+node = "24.23.0"
+bun = "1.4.5"
+prettier = "3.10.2"
+shellcheck = "0.12.0"
+
+[tasks.install]
+description = "Install the npm dependencies from bun.lock"
+run = "bun install --frozen-lockfile"
+
+[tasks.check]
+description = "Type-check and check formatting"
+run = ["bunx tsc --noEmit", "prettier --check .", "shellcheck scripts/compare-origin"]
+
+[tasks.test]
+description = "Run the tests in workerd"
+run = "bunx vitest run"
+
+[tasks.dev]
+description = "Serve the Worker locally"
+run = "bunx wrangler dev"
+
+[tasks.deploy]
+description = "Deploy the Worker"
+run = "bunx wrangler deploy"

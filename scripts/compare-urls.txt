@@ -1,0 +1,13 @@
+# <name> <method> <path> [header]: a header is written name:value with no spaces.
+key GET /RPM-GPG-KEY-autark8s
+alma-repo GET /almalinux/autark8s.repo
+fedora-repo GET /fedora/autark8s.repo
+repomd GET /almalinux/10/x86_64/repodata/repomd.xml
+repomd-asc GET /almalinux/10/x86_64/repodata/repomd.xml.asc
+primary GET /almalinux/10/x86_64/repodata/282a9de9da79171d3c3531ea682f1843972491c380a53aaf91d7b4e15b6362c1-primary.xml.zst
+rpm GET /almalinux/10/x86_64/autark8s-selinux-0.1.0-1.el10.noarch.rpm
+rpm-head HEAD /almalinux/10/x86_64/autark8s-selinux-0.1.0-1.el10.noarch.rpm
+rpm-range GET /almalinux/10/x86_64/autark8s-selinux-0.1.0-1.el10.noarch.rpm range:bytes=0-99
+rpm-etag GET /almalinux/10/x86_64/autark8s-selinux-0.1.0-1.el10.noarch.rpm if-none-match:"bdeb405efd7ce375cc2b051cc87df056"
+missing GET /almalinux/10/x86_64/missing.rpm
+almalinux GET /almalinux/
