@@ -4,4 +4,4 @@ test/fixture/
 public/_pkg-dir/brand/
 .planning/
 .superpowers/
-.mise/
+.mise/locks/
