@@ -22,6 +22,7 @@ jobs:
           install_args: --locked
       - run: mise run install
       - run: mise run check
+      - run: mise run brand-check
       - run: mise run test
 
   deploy:

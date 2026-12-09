@@ -31,3 +31,11 @@ run = "bunx wrangler dev"
 [tasks.deploy]
 description = "Deploy the Worker"
 run = "bunx wrangler deploy"
+
+[tasks.brand-sync]
+description = "Copy the brand files from autark8s.org"
+run = "bun scripts/brand.ts sync"
+
+[tasks.brand-check]
+description = "Fail when the brand files differ from autark8s.org"
+run = "bun scripts/brand.ts check"

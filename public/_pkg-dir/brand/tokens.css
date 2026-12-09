@@ -1,0 +1,111 @@
+/* autark8s design tokens — P1 Obsidian + Forged Copper.
+   Dark is the default; set data-theme="light" on an element for the paper surface. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: #090b0e;
+  --bg-surface: #11141a;
+  --bg-elevated: #161b24;
+  --bg-code: #0d1016;
+  --border-subtle: #22262e;
+  --border-strong: #303642;
+  --border-control: #636a78;
+
+  /* Text */
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #82828c;
+
+  /* Brand accent */
+  --accent-primary: #e07a38;
+  --accent-primary-hover: #ec8b4d;
+  --accent-surface: rgba(224, 122, 56, 0.14);
+  --accent-border: #4d2d18;
+  --on-accent: #090b0e;
+
+  /* Status — reserved for live state, checks and alerts */
+  --status-ok: #10b981;
+  --status-warn: #f59e0b;
+  --status-error: #ef4444;
+
+  /* Diagram clusters — always shown with their name */
+  --cluster-a: #38bdf8;
+  --cluster-b: #8b5cf6;
+  --cluster-c: #f472b6;
+  --host-substrate: #64748b;
+
+  /* Type */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --tracking-display: -0.03em;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 4rem;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* Focus */
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-primary);
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f2ec;
+  --bg-code: #f1efea;
+  --border-subtle: #e4e2da;
+  --border-strong: #cfcbc0;
+  --border-control: #857f72;
+
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #6b6b74;
+
+  --accent-primary: #c2410c;
+  --accent-primary-hover: #9a3412;
+  --accent-surface: rgba(194, 65, 12, 0.1);
+  --accent-border: #fdba74;
+  --on-accent: #ffffff;
+
+  --status-ok: #15803d;
+  --status-warn: #b45309;
+  --status-error: #b91c1c;
+
+  --cluster-a: #0e7490;
+  --cluster-b: #7c3aed;
+  --cluster-c: #a21caf;
+  --host-substrate: #334155;
+}
