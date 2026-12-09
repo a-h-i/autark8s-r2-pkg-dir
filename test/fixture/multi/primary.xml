@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://linux.duke.edu/metadata/common" xmlns:rpm="http://linux.duke.edu/metadata/rpm" packages="3">
+<package type="rpm">
+  <name>demo</name>
+  <arch>x86_64</arch>
+  <version epoch="0" ver="0.1.0" rel="1"/>
+  <summary>Demo package &amp; friends</summary>
+  <url>https://example.org/demo</url>
+  <time file="1700000000" build="1700000000"/>
+  <size package="1000" installed="2000" archive="3000"/>
+  <location href="demo-0.1.0-1.x86_64.rpm"/>
+  <format><rpm:license>MPL-2.0</rpm:license><rpm:provides><rpm:entry name="demo" ver="0.1.0"/></rpm:provides></format>
+</package>
+<package type="rpm">
+  <name>demo</name>
+  <arch>x86_64</arch>
+  <version epoch="0" ver="0.10.0" rel="1"/>
+  <summary>Demo package &amp; friends</summary>
+  <url>https://example.org/demo</url>
+  <time file="1700200000" build="1700200000"/>
+  <size package="1000" installed="2000" archive="3000"/>
+  <location href="demo-0.10.0-1.x86_64.rpm"/>
+  <format><rpm:license>MPL-2.0</rpm:license><rpm:provides><rpm:entry name="demo" ver="0.10.0"/></rpm:provides></format>
+</package>
+<package type="rpm">
+  <name>demo</name>
+  <arch>x86_64</arch>
+  <version epoch="0" ver="0.2.0" rel="1"/>
+  <summary>Demo package &amp; friends</summary>
+  <url>https://example.org/demo</url>
+  <time file="1700100000" build="1700100000"/>
+  <size package="1000" installed="2000" archive="3000"/>
+  <location href="demo-0.2.0-1.x86_64.rpm"/>
+  <format><rpm:license>MPL-2.0</rpm:license><rpm:provides><rpm:entry name="demo" ver="0.2.0"/></rpm:provides></format>
+</package>
+</metadata>

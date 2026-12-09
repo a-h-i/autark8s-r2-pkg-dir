@@ -4,6 +4,7 @@
 
 import { renderFolder, type Section } from "./folder";
 import { repoSection } from "./repofile";
+import { rpmSection } from "./rpm/section";
 import type { Site } from "./sites";
 
 export type Deps = {
@@ -13,7 +14,7 @@ export type Deps = {
 };
 
 function sectionsFor(site: Site): Section[] {
-  return [repoSection];
+  return site.kind === "rpm" ? [repoSection, rpmSection] : [repoSection];
 }
 
 async function folderPage(req: Request, url: URL, path: string, site: Site, deps: Deps): Promise<Response> {

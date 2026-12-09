@@ -187,3 +187,16 @@ td.muted {
 .keys code {
   white-space: pre;
 }
+
+.packages td:nth-child(2),
+.packages td:nth-child(5) {
+  white-space: nowrap;
+}
+@media (max-width: 40rem) {
+  .packages th:nth-child(3),
+  .packages td:nth-child(3),
+  .packages th:nth-child(5),
+  .packages td:nth-child(5) {
+    display: none;
+  }
+}
