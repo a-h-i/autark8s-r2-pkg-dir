@@ -8,6 +8,6 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "assets": { "directory": "public" },
-  "r2_buckets": [{ "binding": "RPM", "bucket_name": "rpm" }],
+  "r2_buckets": [{ "binding": "RPM", "bucket_name": "rpm", "jurisdiction": "eu" }],
   "routes": [{ "pattern": "rpm.autark8s.org/*", "zone_name": "autark8s.org" }],
 }
