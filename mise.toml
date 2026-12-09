@@ -16,17 +16,27 @@ shellcheck = "0.12.0"
 description = "Install the npm dependencies from bun.lock"
 run = "bun install --frozen-lockfile"
 
+[tasks.fixture-module]
+description = "Generate test/fixture.gen.ts from test/fixture/"
+run = "bun scripts/fixture-module.ts"
+
+[tasks.fixture]
+description = "Refresh test/fixture/rpm/ from rpm.autark8s.org"
+run = "bun scripts/fetch-fixture.ts"
+
 [tasks.check]
 description = "Type-check and check formatting"
+depends = ["fixture-module"]
 run = ["bunx tsc --noEmit", "prettier --check .", "shellcheck scripts/compare-origin"]
 
 [tasks.test]
 description = "Run the tests in workerd"
+depends = ["fixture-module"]
 run = "bunx vitest run"
 
 [tasks.dev]
-description = "Serve the Worker locally"
-run = "bunx wrangler dev"
+description = "Serve the Worker locally, folders from a local bucket seeded from the fixture, files from rpm.autark8s.org"
+run = ["bun scripts/seed-local.ts", "bunx wrangler dev --host rpm.autark8s.org"]
 
 [tasks.deploy]
 description = "Deploy the Worker"
