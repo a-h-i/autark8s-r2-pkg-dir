@@ -1,0 +1,17 @@
+{
+  "name": "autark8s-r2-pkg-dir",
+  "private": true,
+  "type": "module",
+  "license": "MPL-2.0",
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.11.1",
+    "@cloudflare/workers-types": "5.20261207.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.172.1"
+  },
+  "dependencies": {
+    "fzstd": "0.1.1",
+    "saxes": "6.0.0"
+  }
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repomd xmlns="http://linux.duke.edu/metadata/repo">
+  <revision>1700200000</revision>
+  <data type="primary">
+    <checksum type="sha256">d5c704edd88ad907d5ff99ace7742dcb07615a9e9a480ede378f19a141f682c8</checksum>
+    <location href="repodata/d5c704edd88ad907d5ff99ace7742dcb07615a9e9a480ede378f19a141f682c8-primary.xml.zst"/>
+  </data>
+</repomd>

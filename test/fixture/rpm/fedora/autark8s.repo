@@ -1,0 +1,7 @@
+[autark8s]
+name=autark8s
+baseurl=https://rpm.autark8s.org/fedora/$releasever/$basearch/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://rpm.autark8s.org/RPM-GPG-KEY-autark8s

@@ -1,0 +1,202 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+   License, v. 2.0. If a copy of the MPL was not distributed with this
+   file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+/* Folder pages. Every value is a token from brand/tokens.css; nav and footer follow autark8s.org's site.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font: var(--text-base) / 1.6 var(--font-body);
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-primary-hover);
+  text-decoration: underline;
+}
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.sn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.sn-brand {
+  display: inline-flex;
+}
+.sn-brand img {
+  height: 20px;
+  width: auto;
+  display: block;
+}
+.sn-gh {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+}
+.sn-gh:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  text-decoration: none;
+}
+
+main {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-6) var(--space-16);
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.2;
+}
+h1 {
+  font-size: var(--text-3xl);
+  margin: var(--space-4) 0 var(--space-6);
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: var(--text-xl);
+  margin: var(--space-12) 0 var(--space-4);
+}
+
+.crumbs {
+  font: var(--text-sm) var(--font-mono);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.crumbs a {
+  color: var(--text-secondary);
+}
+.crumbs [aria-current] {
+  color: var(--text-primary);
+}
+.crumbs .sep {
+  margin-inline: var(--space-1);
+}
+
+.intro {
+  max-width: 60ch;
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+}
+
+.notice {
+  color: var(--text-secondary);
+  border-left: 2px solid var(--border-strong);
+  padding-left: var(--space-3);
+}
+
+pre,
+code,
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+pre {
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  margin-top: var(--space-6);
+}
+th {
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-strong);
+  padding: var(--space-2) var(--space-3);
+}
+td {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--space-2) var(--space-3);
+  vertical-align: top;
+}
+td:first-child {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+td.muted {
+  color: var(--text-muted);
+}
+
+.sf {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+.sf a {
+  color: var(--text-secondary);
+}
+.sf a:hover {
+  color: var(--accent-primary);
+}
+
+@media (max-width: 40rem) {
+  .files th:nth-child(3),
+  .files td:nth-child(3) {
+    display: none;
+  }
+}
+
+.keys code {
+  white-space: pre;
+}
+
+.packages td:nth-child(2),
+.packages td:nth-child(5) {
+  white-space: nowrap;
+}
+@media (max-width: 40rem) {
+  .packages th:nth-child(3),
+  .packages td:nth-child(3),
+  .packages th:nth-child(5),
+  .packages td:nth-child(5) {
+    display: none;
+  }
+}

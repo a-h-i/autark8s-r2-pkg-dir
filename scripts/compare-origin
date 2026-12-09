@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# Record rpm.autark8s.org's answers to the requests in compare-urls.txt into DIR,
+# without the headers that change per request and with headers sorted (their order
+# carries no meaning and Cloudflare varies it), so two runs compare with diff -r.
+# Usage: scripts/compare-origin DIR
+set -euo pipefail
+[[ $# -eq 1 ]] || {
+  echo "usage: scripts/compare-origin DIR" >&2
+  exit 2
+}
+dir=$1
+base=${COMPARE_BASE:-https://rpm.autark8s.org}
+mkdir -p "$dir"
+while read -r name method path header; do
+  [[ -z $name || $name == \#* ]] && continue
+  if [[ $method == HEAD ]]; then
+    args=(-sS -I -D "$dir/$name.headers" -o /dev/null)
+  else
+    args=(-sS -X "$method" -D "$dir/$name.headers" -o "$dir/$name.body")
+  fi
+  [[ -n ${header:-} ]] && args+=(-H "$header")
+  curl "${args[@]}" "$base$path"
+  {
+    head -n 1 "$dir/$name.headers"
+    tail -n +2 "$dir/$name.headers" | grep -viE '^(date|cf-ray|cf-cache-status|age|report-to|nel):' | LC_ALL=C sort || true
+  } >"$dir/$name.headers.tmp"
+  mv "$dir/$name.headers.tmp" "$dir/$name.headers"
+done <"$(dirname "$0")/compare-urls.txt"
+echo "recorded $(find "$dir" -name '*.headers' | wc -l) responses in $dir"
