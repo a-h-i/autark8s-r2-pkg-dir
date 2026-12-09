@@ -183,3 +183,7 @@ td.muted {
     display: none;
   }
 }
+
+.keys code {
+  white-space: pre;
+}
