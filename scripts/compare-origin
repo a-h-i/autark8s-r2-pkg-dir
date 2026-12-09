@@ -4,7 +4,8 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 # Record rpm.autark8s.org's answers to the requests in compare-urls.txt into DIR,
-# without the headers that change per request, so two runs compare with diff -r.
+# without the headers that change per request and with headers sorted (their order
+# carries no meaning and Cloudflare varies it), so two runs compare with diff -r.
 # Usage: scripts/compare-origin DIR
 set -euo pipefail
 [[ $# -eq 1 ]] || {
@@ -23,7 +24,10 @@ while read -r name method path header; do
   fi
   [[ -n ${header:-} ]] && args+=(-H "$header")
   curl "${args[@]}" "$base$path"
-  grep -viE '^(date|cf-ray|cf-cache-status|age|report-to|nel):' "$dir/$name.headers" >"$dir/$name.headers.tmp" || true
+  {
+    head -n 1 "$dir/$name.headers"
+    tail -n +2 "$dir/$name.headers" | grep -viE '^(date|cf-ray|cf-cache-status|age|report-to|nel):' | LC_ALL=C sort || true
+  } >"$dir/$name.headers.tmp"
   mv "$dir/$name.headers.tmp" "$dir/$name.headers"
 done <"$(dirname "$0")/compare-urls.txt"
 echo "recorded $(find "$dir" -name '*.headers' | wc -l) responses in $dir"
