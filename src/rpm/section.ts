@@ -10,8 +10,6 @@ import { parsePrimary, type RpmPackage } from "./primary";
 import { primaryRef } from "./repomd";
 import { compareEvr } from "./version";
 
-const CACHE_HOST = "https://pkg-dir.internal/primary/";
-
 async function inflate(href: string, bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array> {
   if (href.endsWith(".zst")) return decompress(bytes);
   if (href.endsWith(".gz")) {
@@ -21,12 +19,12 @@ async function inflate(href: string, bytes: Uint8Array<ArrayBuffer>): Promise<Ui
   return bytes;
 }
 
-async function packages(deps: Deps, prefix: string): Promise<RpmPackage[] | undefined> {
+async function packages(host: string, deps: Deps, prefix: string): Promise<RpmPackage[] | undefined> {
   const repomd = await deps.bucket.get(prefix + "repodata/repomd.xml");
   if (!repomd) return undefined;
   const ref = primaryRef(await repomd.text());
   if (!ref) throw new Error("repomd.xml names no primary metadata");
-  const key = new Request(CACHE_HOST + encodeURIComponent(ref.checksum));
+  const key = new Request(`https://${host}/_pkg-dir/cache/primary/${encodeURIComponent(ref.checksum)}`);
   const cached = await deps.cache.match(key);
   if (cached) return cached.json();
   const object = await deps.bucket.get(prefix + ref.href);
@@ -43,12 +41,12 @@ function evr(pkg: RpmPackage): string {
 }
 
 /** The packages of an RPM repository's architecture folder, by name, newest version first. */
-export const rpmSection: Section = async ({ prefix, listing, deps }) => {
+export const rpmSection: Section = async ({ site, prefix, listing, deps }) => {
   const none = { html: html``, hide: new Set<string>() };
   if (!listing.folders.includes("repodata")) return none;
   let found: RpmPackage[] | undefined;
   try {
-    found = await packages(deps, prefix);
+    found = await packages(site.host, deps, prefix);
   } catch {
     return {
       html: html`<h2>Packages</h2>

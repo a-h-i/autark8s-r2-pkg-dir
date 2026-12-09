@@ -55,6 +55,13 @@ describe("repo files", () => {
     expect(body).not.toContain(FPR);
   });
 
+  it("a malformed gpgkey URL still renders the page", async () => {
+    await env.RPM.put("almalinux/autark8s.repo", "[autark8s]\ngpgkey=https://rpm.autark8s.org/RPM-GPG-KEY-%zz\n");
+    const res = await get("/almalinux/", await testDeps());
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain("Fingerprint unavailable.");
+  });
+
   it("unreadable key says so", async () => {
     await env.RPM.put("RPM-GPG-KEY-autark8s", "garbage");
     const body = await (await get("/almalinux/", await testDeps())).text();

@@ -38,13 +38,23 @@ async function text(bucket: R2Bucket, key: string): Promise<string | undefined> 
   return (await bucket.get(key))?.text();
 }
 
+async function keyFingerprints(bucket: R2Bucket, pathname: string): Promise<string[]> {
+  let key: string;
+  try {
+    key = decodeURIComponent(pathname.slice(1));
+  } catch {
+    return [];
+  }
+  const armored = await text(bucket, key);
+  return armored ? primaryFingerprints(armored) : [];
+}
+
 async function keyBlock(site: Site, bucket: R2Bucket, urls: string[]): Promise<Safe> {
   const items = await Promise.all(
     urls.map(async (url) => {
       const parsed = URL.canParse(url) ? new URL(url) : undefined;
       if (parsed?.host !== site.host) return html`<li><a href="${url}">${url}</a></li>`;
-      const armored = await text(bucket, decodeURIComponent(parsed.pathname.slice(1)));
-      const fingerprints = armored ? await primaryFingerprints(armored) : [];
+      const fingerprints = await keyFingerprints(bucket, parsed.pathname);
       const shown = fingerprints.length
         ? fingerprints.map((fpr) => html`<br /><code>${formatFingerprint(fpr)}</code>`)
         : html`<br /><span class="notice">Fingerprint unavailable.</span>`;

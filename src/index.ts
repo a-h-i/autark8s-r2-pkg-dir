@@ -8,7 +8,8 @@ import { siteFor } from "./sites";
 type Env = Cloudflare.Env;
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    ctx.passThroughOnException();
     const site = siteFor(new URL(req.url).hostname);
     if (!site) return fetch(req);
     return handle(req, site, { bucket: env[site.bucket as keyof Env], origin: (r) => fetch(r), cache: caches.default });

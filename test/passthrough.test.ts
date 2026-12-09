@@ -10,6 +10,18 @@ import { siteFor } from "../src/sites";
 
 const site = siteFor("rpm.autark8s.org");
 
+function ctx(): ExecutionContext & { passedThrough: boolean } {
+  const context = {
+    passedThrough: false,
+    passThroughOnException() {
+      context.passedThrough = true;
+    },
+    waitUntil() {},
+    props: {},
+  };
+  return context as unknown as ExecutionContext & { passedThrough: boolean };
+}
+
 function fakeOrigin(response = new Response("origin", { status: 200 })) {
   const seen: Request[] = [];
   const deps: Deps = {
@@ -54,8 +66,15 @@ describe("passthrough", () => {
     const answer = new Response("upstream");
     const stub = vi.spyOn(globalThis, "fetch").mockResolvedValue(answer);
     const req = new Request("https://example.workers.dev/");
-    const res = await worker.fetch(req, env);
+    const res = await worker.fetch(req, env, ctx());
     expect(res).toBe(answer);
     expect(stub).toHaveBeenCalledWith(req);
+  });
+
+  it("asks the runtime to pass the request to the origin if the Worker throws", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("upstream"));
+    const context = ctx();
+    await worker.fetch(new Request("https://rpm.autark8s.org/a.rpm"), env, context);
+    expect(context.passedThrough).toBe(true);
   });
 });

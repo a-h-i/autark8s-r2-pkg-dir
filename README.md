@@ -18,7 +18,7 @@ Tools are pinned with [mise](https://mise.jdx.dev): run `mise install --locked`,
 
 ## Deployment
 
-CI deploys from `main` with an account API token holding Workers `Editor` for this Worker and _Zone › Workers Routes › Edit_ on `autark8s.org`: the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`. Creating the Worker needs Workers `Admin`, so its first deploy is run by hand. The route is set to fail open: if the Worker fails or a plan limit is hit, requests go straight to R2.
+CI deploys from `main` with an account API token holding Workers `Editor` for this Worker and _Zone › Workers Routes › Edit_ on `autark8s.org`: the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`. Creating the Worker needs Workers `Admin`, so its first deploy is run by hand. If the Worker throws, the request goes to R2 as if the Worker weren't there, and the route is set to fail open, so requests also go to R2 once the plan's daily request limit is hit. Neither covers the Worker running out of CPU time or memory: that request gets an error.
 
 ## Checking a deploy
 
