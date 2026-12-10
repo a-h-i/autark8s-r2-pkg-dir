@@ -2,7 +2,7 @@
 
 A Cloudflare Worker that gives [autark8s](https://github.com/a-h-i/autark8s)'s public R2 package buckets browsable folder pages, in the [autark8s.org](https://autark8s.org) brand. The first bucket is `rpm`, served at <https://rpm.autark8s.org>.
 
-The Worker runs on the bucket's hostname. A request for a folder (a path ending in `/`) gets a page: the folder's entries, the repository's `.repo` file with the command to add it and the signing key's fingerprint, and, in an RPM repository's architecture folder, its packages. Every other request goes to the bucket's R2 custom domain untouched, so dnf gets exactly what R2 serves.
+The Worker runs on the bucket's hostname. A request for a folder (a path ending in `/`) gets a page: the folder's entries, the repository's `.repo` file with the command to add it and the signing key's fingerprint, and, in an RPM repository's architecture folder, its packages. `/.well-known/security.txt` redirects to <https://autark8s.org/.well-known/security.txt>. Every other request goes to the bucket's R2 custom domain untouched, so dnf gets exactly what R2 serves.
 
 ## Work on it
 
