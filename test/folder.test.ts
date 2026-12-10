@@ -26,6 +26,8 @@ describe("folder pages", () => {
     expect(body).toContain('href="https://autark8s.org"');
     expect(body).toContain('href="https://github.com/a-h-i/autark8s"');
     expect(body).toContain('href="https://github.com/a-h-i/autark8s-r2-pkg-dir"');
+    expect(body).toContain('href="mailto:hello@autark8s.org"');
+    expect(body).toContain('href="https://github.com/a-h-i/autark8s/blob/main/SECURITY.md"');
     expect(body).not.toContain("<script");
   });
 
@@ -95,5 +97,15 @@ describe("folder pages", () => {
     expect(await (await get("/many/", deps)).text()).toContain("file-1.txt");
     await get("/many/", deps, { method: "POST" });
     expect(deps.seen.map((r) => r.method)).toEqual(["POST"]);
+  });
+});
+
+describe("security.txt", () => {
+  it("redirects to autark8s.org's without reaching the bucket", async () => {
+    const deps = await testDeps();
+    const res = await get("/.well-known/security.txt", deps);
+    expect(res.status).toBe(301);
+    expect(res.headers.get("location")).toBe("https://autark8s.org/.well-known/security.txt");
+    expect(deps.seen).toHaveLength(0);
   });
 });

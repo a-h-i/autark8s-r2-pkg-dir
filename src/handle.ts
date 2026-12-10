@@ -30,6 +30,8 @@ async function folderPage(req: Request, url: URL, path: string, site: Site, deps
   return res;
 }
 
+const SECURITY_TXT = "/.well-known/security.txt";
+
 export async function handle(req: Request, site: Site | undefined, deps: Deps): Promise<Response> {
   const url = new URL(req.url);
   const readOnly = req.method === "GET" || req.method === "HEAD";
@@ -38,6 +40,9 @@ export async function handle(req: Request, site: Site | undefined, deps: Deps): 
     path = decodeURIComponent(url.pathname);
   } catch {
     return deps.origin(req);
+  }
+  if (readOnly && path === SECURITY_TXT) {
+    return new Response(null, { status: 301, headers: { location: `https://autark8s.org${SECURITY_TXT}` } });
   }
   if (site && readOnly && path.endsWith("/")) return folderPage(req, url, path, site, deps);
 

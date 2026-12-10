@@ -50,7 +50,11 @@ function document(site: Site, path: string, title: string, body: Safe): string {
         <main>${breadcrumbs(site, path)} ${body}</main>
         <footer class="sf">
           <span>${site.title}, served from Cloudflare R2.</span>
-          <a href="${THIS_REPO}">Source of these pages</a>
+          <nav aria-label="Contact">
+            <a href="mailto:hello@autark8s.org">hello@autark8s.org</a>
+            <a href="${AUTARK8S}/blob/main/SECURITY.md">Report a vulnerability</a>
+            <a href="${THIS_REPO}">Source of these pages</a>
+          </nav>
         </footer>
       </body>
     </html> `.value;
