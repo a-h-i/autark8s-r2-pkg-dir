@@ -170,6 +170,11 @@ td.muted {
   color: var(--text-muted);
   font-size: var(--text-xs);
 }
+.sf nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
 .sf a {
   color: var(--text-secondary);
 }
