@@ -1,0 +1,19 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: autark8s fixture
+Suite: bookworm
+Codename: bookworm
+Architectures: amd64
+Components: main
+Date: Thu, 01 Jan 2026 00:00:00 UTC
+SHA256:
+ 7fc52191b0fc0f923c3475cc5e6abfa7ac2a14fd8e1129c5f63d500bd1804861 387 main/binary-amd64/Packages
+ 4ee67750cfbe81d0b813382d099a784fd0cd167d270366f02edb666636e3e6e6 290 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQTwANjgoUWX/WWgnWEUMQz3t3yAgwUCayLglAAKCRAUMQz3t3yA
+g5GFAQC1T1m2os43lwT/cST5PEqaNdfS/1ZpudMhyZHbwNefrgEA5EWWHENfoHmR
+o2NnU3sFjOaapLWaM/47Hu/UuM4Jbgo=
+=t336
+-----END PGP SIGNATURE-----

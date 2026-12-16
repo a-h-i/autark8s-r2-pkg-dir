@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# Rebuild test/fixture/deb/: a small apt repository (suites trixie and bookworm under debian/, noble under ubuntu/),
+# signed with a key generated here and thrown away with its home. Needs gpg, ar, tar and gzip.
+# Usage: scripts/make-deb-fixture
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)/test/fixture/deb
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+export GNUPGHOME=$work/gnupg
+mkdir -m 700 "$GNUPGHOME"
+export SOURCE_DATE_EPOCH=1796785417
+
+gpg --batch --quiet --passphrase '' --quick-generate-key 'autark8s fixture (not a real key) <fixture@example.invalid>' ed25519 sign never
+rm -rf "$root"
+mkdir -p "$root"
+gpg --armor --export >"$root/autark8s.asc"
+
+# make_deb DIR NAME VERSION: a minimal .deb with one file; prints nothing, leaves DIR/pool/main/a/NAME/NAME_VERSION_amd64.deb.
+make_deb() {
+  local dist=$1 name=$2 version=$3 tmp
+  tmp=$(mktemp -d -p "$work")
+  mkdir -p "$tmp/data/usr/share/doc/$name"
+  echo "$name $version" >"$tmp/data/usr/share/doc/$name/README"
+  printf 'Package: %s\nVersion: %s\nArchitecture: amd64\nMaintainer: fixture <fixture@example.invalid>\nDescription: Fixture package %s\n' \
+    "$name" "$version" "$name" >"$tmp/control"
+  echo 2.0 >"$tmp/debian-binary"
+  tar --owner=0 --group=0 --mtime="@$SOURCE_DATE_EPOCH" -C "$tmp" -czf "$tmp/control.tar.gz" ./control
+  tar --owner=0 --group=0 --mtime="@$SOURCE_DATE_EPOCH" -C "$tmp/data" -czf "$tmp/data.tar.gz" .
+  local dir=$root/$dist/pool/main/a/$name
+  mkdir -p "$dir"
+  (cd "$tmp" && ar rc "$dir/${name}_${version}_amd64.deb" debian-binary control.tar.gz data.tar.gz)
+}
+
+# stanza DIST NAME VERSION DESCRIPTION: one Packages entry for a .deb made by make_deb.
+stanza() {
+  local dist=$1 name=$2 version=$3 description=$4
+  local file=pool/main/a/$name/${name}_${version}_amd64.deb
+  printf 'Package: %s\nVersion: %s\nArchitecture: amd64\nMaintainer: fixture <fixture@example.invalid>\nInstalled-Size: 12\n' "$name" "$version"
+  printf 'Homepage: https://autark8s.org\nDescription: %s\n and a longer line that the page leaves out\nFilename: %s\nSize: %s\nSHA256: %s\n\n' \
+    "$description" "$file" "$(stat -c %s "$root/$dist/$file")" "$(sha256sum "$root/$dist/$file" | cut -d' ' -f1)"
+}
+
+# publish DIST SUITE: writes the suite's Packages, Release, InRelease and Release.gpg from the stanzas on stdin.
+publish() {
+  local dist=$1 suite=$2
+  local base=$root/$dist/dists/$suite
+  mkdir -p "$base/main/binary-amd64"
+  cat >"$base/main/binary-amd64/Packages"
+  gzip -9n -c "$base/main/binary-amd64/Packages" >"$base/main/binary-amd64/Packages.gz"
+  {
+    printf 'Origin: autark8s fixture\nSuite: %s\nCodename: %s\nArchitectures: amd64\nComponents: main\nDate: Thu, 01 Jan 2026 00:00:00 UTC\nSHA256:\n' "$suite" "$suite"
+    for f in main/binary-amd64/Packages main/binary-amd64/Packages.gz; do
+      printf ' %s %s %s\n' "$(sha256sum "$base/$f" | cut -d' ' -f1)" "$(stat -c %s "$base/$f")" "$f"
+    done
+  } >"$base/Release"
+  gpg --batch --yes --armor --detach-sign -o "$base/Release.gpg" "$base/Release"
+  gpg --batch --yes --clearsign -o "$base/InRelease" "$base/Release"
+}
+
+make_deb debian autark8s-dev 0.1.0
+make_deb debian autark8s-dev 0.10.0
+make_deb debian autark8s-dev 0.2.0
+make_deb debian autark8s-tools 1.0.0
+make_deb ubuntu autark8s-dev 0.1.0
+
+{
+  stanza debian autark8s-dev 0.1.0 'Fixture development platform'
+  stanza debian autark8s-dev 0.10.0 'Fixture development platform'
+  stanza debian autark8s-dev 0.2.0 'Fixture development platform'
+  stanza debian autark8s-tools 1.0.0 'Fixture tools'
+} | publish debian trixie
+stanza debian autark8s-dev 0.1.0 'Fixture development platform' | publish debian bookworm
+stanza ubuntu autark8s-dev 0.1.0 'Fixture development platform' | publish ubuntu noble

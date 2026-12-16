@@ -24,6 +24,10 @@ run = "bun scripts/fixture-module.ts"
 description = "Refresh test/fixture/rpm/ from rpm.autark8s.org"
 run = "bun scripts/fetch-fixture.ts"
 
+[tasks.fixture-deb]
+description = "Rebuild test/fixture/deb/, a small signed apt repository, with a throwaway key"
+run = "scripts/make-deb-fixture"
+
 [tasks.brand]
 description = "Copy the brand files from @autark8s/brand into public/_pkg-dir/"
 run = "bun scripts/brand.ts"
@@ -31,7 +35,7 @@ run = "bun scripts/brand.ts"
 [tasks.check]
 description = "Type-check and check formatting"
 depends = ["fixture-module", "brand"]
-run = ["bunx tsc --noEmit", "prettier --check .", "shellcheck scripts/compare-origin"]
+run = ["bunx tsc --noEmit", "prettier --check .", "shellcheck scripts/compare-origin scripts/make-deb-fixture"]
 
 [tasks.test]
 description = "Run the tests in workerd"

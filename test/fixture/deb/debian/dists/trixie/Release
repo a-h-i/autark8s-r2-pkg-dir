@@ -1,0 +1,9 @@
+Origin: autark8s fixture
+Suite: trixie
+Codename: trixie
+Architectures: amd64
+Components: main
+Date: Thu, 01 Jan 2026 00:00:00 UTC
+SHA256:
+ 31232c49eb304408751ffedfe711b1c7adbd979ca3a1a4e6cc964181282a39bb 1541 main/binary-amd64/Packages
+ fc04106b7bd8a4e170bf925aa331f692009b74283b676ebf2cf0b639e34f7ec6 473 main/binary-amd64/Packages.gz

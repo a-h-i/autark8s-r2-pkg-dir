@@ -1,0 +1,9 @@
+Origin: autark8s fixture
+Suite: noble
+Codename: noble
+Architectures: amd64
+Components: main
+Date: Thu, 01 Jan 2026 00:00:00 UTC
+SHA256:
+ 7fc52191b0fc0f923c3475cc5e6abfa7ac2a14fd8e1129c5f63d500bd1804861 387 main/binary-amd64/Packages
+ 4ee67750cfbe81d0b813382d099a784fd0cd167d270366f02edb666636e3e6e6 290 main/binary-amd64/Packages.gz
