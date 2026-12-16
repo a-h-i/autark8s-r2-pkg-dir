@@ -2,6 +2,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+import { aptSection, debPackagesSection } from "./deb/section";
 import { renderFolder, type Section } from "./folder";
 import { repoSection } from "./repofile";
 import { rpmSection } from "./rpm/section";
@@ -13,19 +14,20 @@ export type Deps = {
   cache: Cache;
 };
 
-function sectionsFor(site: Site): Section[] {
-  return site.kind === "rpm" ? [repoSection, rpmSection] : [repoSection];
-}
+const SECTIONS: Record<Site["kind"], Section[]> = {
+  rpm: [repoSection, rpmSection],
+  deb: [aptSection, debPackagesSection],
+};
 
 async function folderPage(req: Request, url: URL, path: string, site: Site, deps: Deps): Promise<Response> {
   if (req.method === "HEAD") {
-    const res = await renderFolder(site, path, deps, sectionsFor(site));
+    const res = await renderFolder(site, path, deps, SECTIONS[site.kind]);
     return new Response(null, { status: res.status, headers: res.headers });
   }
   const key = new Request(url.origin + url.pathname);
   const cached = await deps.cache.match(key);
   if (cached) return cached;
-  const res = await renderFolder(site, path, deps, sectionsFor(site));
+  const res = await renderFolder(site, path, deps, SECTIONS[site.kind]);
   if (res.ok) await deps.cache.put(key, res.clone());
   return res;
 }

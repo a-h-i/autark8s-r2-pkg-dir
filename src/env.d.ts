@@ -5,5 +5,6 @@
 declare namespace Cloudflare {
   interface Env {
     RPM: R2Bucket;
+    DEB: R2Bucket;
   }
 }

@@ -49,6 +49,13 @@ describe("repo files", () => {
     expect(body).not.toContain("yum.repos.d");
   });
 
+  it("keeps the dnf wording and no apt lines", async () => {
+    const body = await (await get("/almalinux/", await testDeps())).text();
+    expect(body).toContain("dnf checks both");
+    expect(body).toContain("the copy autark8s ships to its hosts");
+    expect(body).not.toContain("apt");
+  });
+
   it("no snippet without a .repo", async () => {
     const body = await (await get("/odd/", await testDeps())).text();
     expect(body).not.toContain("yum.repos.d");

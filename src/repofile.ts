@@ -3,12 +3,9 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 import type { Section } from "./folder";
-import { html, hrefFor, type Safe } from "./html";
-import { formatFingerprint, primaryFingerprints } from "./openpgp";
+import { html, hrefFor } from "./html";
+import { keyBlock } from "./keyblock";
 import type { Site } from "./sites";
-
-const KEY_CHECK =
-  "https://github.com/a-h-i/autark8s/blob/main/ansible/ansible_collections/autark8s/host/roles/autark8s_repo/files/RPM-GPG-KEY-autark8s";
 
 function parents(prefix: string): string[] {
   const parts = prefix.split("/").filter(Boolean);
@@ -36,37 +33,6 @@ export function gpgKeyUrls(repoText: string): string[] {
 
 async function text(bucket: R2Bucket, key: string): Promise<string | undefined> {
   return (await bucket.get(key))?.text();
-}
-
-async function keyFingerprints(bucket: R2Bucket, pathname: string): Promise<string[]> {
-  let key: string;
-  try {
-    key = decodeURIComponent(pathname.slice(1));
-  } catch {
-    return [];
-  }
-  const armored = await text(bucket, key);
-  return armored ? primaryFingerprints(armored) : [];
-}
-
-async function keyBlock(site: Site, bucket: R2Bucket, urls: string[]): Promise<Safe> {
-  const items = await Promise.all(
-    urls.map(async (url) => {
-      const parsed = URL.canParse(url) ? new URL(url) : undefined;
-      if (parsed?.host !== site.host) return html`<li><a href="${url}">${url}</a></li>`;
-      const fingerprints = await keyFingerprints(bucket, parsed.pathname);
-      const shown = fingerprints.length
-        ? fingerprints.map((fpr) => html`<br /><code>${formatFingerprint(fpr)}</code>`)
-        : html`<br /><span class="notice">Fingerprint unavailable.</span>`;
-      return html`<li><a href="${url}">${url}</a>${shown}</li>`;
-    }),
-  );
-  return html`<h2>Signing key</h2>
-    <p>Packages and the repository metadata are signed with this key; dnf checks both.</p>
-    <ul class="keys">
-      ${items}
-    </ul>
-    <p>Check the fingerprint against <a href="${KEY_CHECK}">the copy autark8s ships to its hosts</a>.</p>`;
 }
 
 /** The add-repo snippet and the signing key, for folders in or under one with a .repo file; the key alone at the root. */

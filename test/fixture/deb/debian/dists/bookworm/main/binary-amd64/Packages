@@ -1,0 +1,12 @@
+Package: autark8s-dev
+Version: 0.1.0
+Architecture: amd64
+Maintainer: fixture <fixture@example.invalid>
+Installed-Size: 12
+Homepage: https://autark8s.org
+Description: Fixture development platform
+ and a longer line that the page leaves out
+Filename: pool/main/a/autark8s-dev/autark8s-dev_0.1.0_amd64.deb
+Size: 650
+SHA256: 6e2937d8f36e70e8e45d3ebcead29ac6920199c4b6d5b48e47ea5f59a0cba716
+

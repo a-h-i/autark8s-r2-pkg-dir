@@ -24,3 +24,12 @@ export async function seedBucket(bucket: R2Bucket): Promise<void> {
   for (let i = 1; i <= 5; i++) puts.push(bucket.put(`many/file-${i}.txt`, String(i)));
   await Promise.all(puts);
 }
+
+/** Puts the tree from test/fixture/deb/ into the bucket. */
+export async function seedDeb(bucket: R2Bucket): Promise<void> {
+  await Promise.all(
+    Object.keys(FIXTURE)
+      .filter((path) => path.startsWith("deb/"))
+      .map((path) => bucket.put(path.slice("deb/".length), fixture(path))),
+  );
+}
