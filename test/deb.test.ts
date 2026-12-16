@@ -42,6 +42,9 @@ describe("deb pages", () => {
     const body = await page("/debian/");
     expect(body).toContain(`sudo curl -fsSLo ${KEYRING} https://deb.autark8s.org/autark8s.asc`);
     expect(body).toContain(`deb [signed-by=${KEYRING}] https://deb.autark8s.org/debian trixie main`);
+    expect(body).toContain(
+      `echo &#39;deb [signed-by=${KEYRING}] https://deb.autark8s.org/debian trixie main&#39; | sudo tee /etc/apt/sources.list.d/autark8s.list`,
+    );
     expect(body).toContain(`deb [signed-by=${KEYRING}] https://deb.autark8s.org/debian bookworm main`);
     expect(body).not.toContain("noble");
     expect(body).toContain('href="/debian/dists/"');
@@ -108,6 +111,60 @@ describe("deb pages", () => {
     await env.DEB.delete("debian/dists/bookworm/main/binary-amd64/Packages");
     const body = await page("/debian/dists/bookworm/");
     expect(body).not.toContain("<h2>Packages</h2>");
+  });
+
+  it("an index with no packages says so", async () => {
+    await env.DEB.put("debian/dists/bookworm/main/binary-amd64/Packages", "");
+    const body = await page("/debian/dists/bookworm/");
+    expect(body).toContain("This suite holds no packages.");
+    expect(body).not.toContain("<th>Package</th>");
+  });
+
+  it("a failing read of the index still gives a page", async () => {
+    const deps = await debDeps();
+    const bucket = {
+      list: (options: R2ListOptions) => env.DEB.list(options),
+      get: (key: string) => env.DEB.get(key),
+      head: async (key: string) => {
+        if (key.endsWith("/Packages")) throw new Error("R2 failed");
+        return env.DEB.head(key);
+      },
+    } as unknown as R2Bucket;
+    const res = await getDeb("/debian/dists/trixie/", { ...deps, bucket });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain("Package metadata could not be read.");
+  });
+
+  it("shows a changed index at once, though the old one was cached", async () => {
+    const deps = await debDeps();
+    await getDeb("/debian/dists/trixie/", deps);
+    const key = "debian/dists/trixie/main/binary-amd64/Packages";
+    await env.DEB.put(key, fixtureText("deb/" + key).replace("autark8s-tools", "autark8s-other"));
+    const again = await (await getDeb("/debian/dists/trixie/", await debDeps())).text();
+    expect(again).toContain("autark8s-other");
+  });
+
+  it("escapes what the bucket holds", async () => {
+    const hostile = [
+      "Package: <script>alert(1)</script>",
+      "Version: 1<i>&2",
+      "Architecture: a&b",
+      "Description: <img src=x onerror=alert(1)>",
+      'Filename: pool/"><script>x</script>.deb',
+      "Size: 1",
+    ].join("\n");
+    await env.DEB.put("debian/dists/trixie/main/binary-amd64/Packages", hostile + "\n");
+    await env.DEB.put('debian/dists/x"<b>/Release', "Suite: x\n");
+    for (const path of ["/debian/dists/trixie/", "/debian/"]) {
+      const body = await page(path);
+      expect(body).not.toContain("<script>alert");
+      expect(body).not.toContain("<img src=x");
+      expect(body).not.toContain("<i>&2");
+      expect(body).not.toContain('"><script>x');
+      expect(body).not.toContain("<b>");
+    }
+    expect(await page("/debian/dists/trixie/")).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(await page("/debian/")).toContain("x&quot;&lt;b&gt;");
   });
 
   it("an unreadable key says so", async () => {
