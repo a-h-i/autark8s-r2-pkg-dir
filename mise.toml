@@ -28,28 +28,26 @@ run = "bun scripts/fetch-fixture.ts"
 description = "Rebuild test/fixture/deb/, a small signed apt repository, with a throwaway key"
 run = "scripts/make-deb-fixture"
 
+[tasks.brand]
+description = "Copy the brand files from @autark8s/brand into public/_pkg-dir/"
+run = "bun scripts/brand.ts"
+
 [tasks.check]
 description = "Type-check and check formatting"
-depends = ["fixture-module"]
+depends = ["fixture-module", "brand"]
 run = ["bunx tsc --noEmit", "prettier --check .", "shellcheck scripts/compare-origin scripts/make-deb-fixture"]
 
 [tasks.test]
 description = "Run the tests in workerd"
-depends = ["fixture-module"]
+depends = ["fixture-module", "brand"]
 run = "bunx vitest run"
 
 [tasks.dev]
 description = "Serve the Worker locally, folders from a local bucket seeded from the fixture, files from rpm.autark8s.org"
+depends = ["brand"]
 run = ["bun scripts/seed-local.ts", "bunx wrangler dev --host rpm.autark8s.org"]
 
 [tasks.deploy]
 description = "Deploy the Worker"
+depends = ["brand"]
 run = "bunx wrangler deploy"
-
-[tasks.brand-sync]
-description = "Copy the brand files from autark8s.org"
-run = "bun scripts/brand.ts sync"
-
-[tasks.brand-check]
-description = "Fail when the brand files differ from autark8s.org"
-run = "bun scripts/brand.ts check"

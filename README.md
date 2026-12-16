@@ -23,10 +23,15 @@ Tools are pinned with [mise](https://mise.jdx.dev): run `mise install --locked`,
 | Task               | Does                                              |
 | ------------------ | ------------------------------------------------- |
 | `mise run install` | Installs the npm dependencies from `bun.lock`     |
+| `mise run brand`   | Copies the brand files from `@autark8s/brand`     |
 | `mise run check`   | Type-checks, checks formatting, lints the scripts |
 | `mise run test`    | Runs the tests in workerd, with local R2 buckets  |
 | `mise run dev`     | Serves the Worker locally                         |
 | `mise run deploy`  | Deploys the Worker (CI does this on `main`)       |
+
+## The brand
+
+The pages use the files of [`@autark8s/brand`](https://www.npmjs.com/package/@autark8s/brand), a dependency pinned to an exact version in `package.json` and `bun.lock`. `mise run brand` (which `check`, `test`, `dev` and `deploy` run first) copies the 11 files the pages reference from `node_modules` into `public/_pkg-dir/brand/` and derives `public/_pkg-dir/tokens-light.css` from the `[data-theme="light"]` block of `tokens.css`. Neither is committed. To take a new brand version, change the pinned version and run `mise run install`.
 
 ## Deployment
 
