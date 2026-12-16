@@ -9,6 +9,7 @@
         "saxes": "6.0.0",
       },
       "devDependencies": {
+        "@autark8s/brand": "1.0.0",
         "@cloudflare/vitest-plugin": "1.11.1",
         "@cloudflare/workers-types": "5.20261207.1",
         "typescript": "7.0.2",
@@ -18,6 +19,8 @@
     },
   },
   "packages": {
+    "@autark8s/brand": ["@autark8s/brand@1.0.0", "", {}, "sha512-J25g6PCSJH7VnubpmUdnA150GlL4hS/9ub6BYlOGy4yTy2MWm/bvg1aFJNiOrsDcTji41mew8lPSmKbmfjg+4w=="],
+
     "@cloudflare/kv-asset-handler": ["@cloudflare/kv-asset-handler@0.5.1", "", {}, "sha512-48OysfSW3MkQY1XjkhkpPkgrEkOvgfoyHzA2eyX5wpzFpijC02uWigv3hkNdJdT3C7ybW/U17yYHXeR68pLeww=="],
 
     "@cloudflare/unenv-preset": ["@cloudflare/unenv-preset@2.16.2", "", { "peerDependencies": { "unenv": "2.0.0-rc.24", "workerd": ">1.20260305.0 <2.0.0-0" }, "optionalPeers": ["workerd"] }, "sha512-JBP1+Z7ZSNG/d4mRP+y8VC5dka3tZVMLEZRvS+rzQ4DGV1EoxRFQckcJTTkXbHSQiTj0DtNI01Zwb/V2fX0mvQ=="],

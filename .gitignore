@@ -1,3 +1,5 @@
 node_modules/
 .wrangler/
 test/fixture.gen.ts
+public/_pkg-dir/brand/
+public/_pkg-dir/tokens-light.css
