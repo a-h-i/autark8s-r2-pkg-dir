@@ -9,7 +9,7 @@
 # node runs wrangler and vitest.
 node = "24.24.0"
 bun = "1.4.5"
-prettier = "3.10.2"
+prettier = "3.10.3"
 shellcheck = "0.12.0"
 
 [tasks.install]
