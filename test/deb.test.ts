@@ -10,7 +10,8 @@ import { formatFingerprint, primaryFingerprints } from "../src/openpgp";
 import { debDeps, debSite, getDeb } from "./helpers";
 import { fixtureText, seedDeb } from "./seed";
 
-const KEY_CHECK = "https://github.com/a-h-i/autark8s/blob/main/packaging/autark8s.asc";
+const KEY_CHECK =
+  "https://github.com/a-h-i/autark8s/blob/main/ansible/ansible_collections/autark8s/host/roles/autark8s_repo/files/RPM-GPG-KEY-autark8s";
 const KEYRING = "/etc/apt/keyrings/autark8s.asc";
 
 async function page(path: string): Promise<string> {

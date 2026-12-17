@@ -31,7 +31,8 @@ export const SITES: Site[] = [
     kind: "deb",
     title: "autark8s deb repository",
     intro: "Signed deb packages for the autark8s dev platform, for Debian and Ubuntu.",
-    keyCheck: "https://github.com/a-h-i/autark8s/blob/main/packaging/autark8s.asc",
+    keyCheck:
+      "https://github.com/a-h-i/autark8s/blob/main/ansible/ansible_collections/autark8s/host/roles/autark8s_repo/files/RPM-GPG-KEY-autark8s",
   },
 ];
 
