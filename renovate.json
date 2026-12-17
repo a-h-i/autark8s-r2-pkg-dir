@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "Cloudflare's packages share a workerd release and come out several times a week: one pull request, on Mondays",
+      "matchDepNames": ["wrangler", "@cloudflare/vitest-plugin", "@cloudflare/workers-types"],
+      "groupName": "cloudflare",
+      "schedule": ["* * * * 1"],
+      "updateNotScheduled": false
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+name: renovate
+
+# Acts as the Renovate GitHub App, so its pull requests start the ci workflow.
+# Without the variable RENOVATE_APP_CLIENT_ID the job is skipped.
+on:
+  schedule:
+    - cron: "11 5 * * *"
+  workflow_dispatch:
+  issues:
+    types: [edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    # An issue edit counts only on the dashboard issue the app opened, made by a person.
+    if: >-
+      vars.RENOVATE_APP_CLIENT_ID != '' && (github.event_name != 'issues' ||
+        (github.event.issue.title == 'Dependency Dashboard' &&
+         github.event.issue.user.type == 'Bot' &&
+         github.event.sender.type != 'Bot'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # A token of the app's installation on this repository; it expires within the hour.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app
+        with:
+          client-id: ${{ vars.RENOVATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+      - uses: renovatebot/github-action@0f8f1d776438c9c3eac685549bef128e74fc332d # v48.0.2
+        env:
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+        with:
+          token: ${{ steps.app.outputs.token }}
+          renovate-version: 45.39.1
