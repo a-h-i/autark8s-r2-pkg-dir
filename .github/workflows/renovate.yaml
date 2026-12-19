@@ -44,4 +44,4 @@ jobs:
           RENOVATE_REPOSITORIES: ${{ github.repository }}
         with:
           token: ${{ steps.app.outputs.token }}
-          renovate-version: 45.39.2
+          renovate-version: 45.43.5
