@@ -5,11 +5,11 @@
   "license": "MPL-2.0",
   "devDependencies": {
     "@autark8s/brand": "1.0.0",
-    "@cloudflare/vitest-plugin": "1.11.1",
-    "@cloudflare/workers-types": "5.20261207.1",
+    "@cloudflare/vitest-plugin": "1.13.0",
+    "@cloudflare/workers-types": "5.20261217.1",
     "typescript": "7.0.2",
     "vitest": "5.1.2",
-    "wrangler": "4.172.1"
+    "wrangler": "4.176.0"
   },
   "dependencies": {
     "fzstd": "0.1.1",
